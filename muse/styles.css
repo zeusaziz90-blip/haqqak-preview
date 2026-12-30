@@ -146,7 +146,7 @@ textarea::placeholder{color:#6f776f}
 }
 @media print{
   body{background:#fff;color:#000}
-  .top,.foot,.who-row,.who-note,.hero,.lead,.section-head,.routes,textarea,.privacy-note,.options,.cta,.warn,.err,.actions,.detected,.modal,.toast,#view-rights,#view-requests,.checks input{display:none!important}
+  .top,.foot,.who-row,.who-note,.hero,.lead,.section-head,.routes,textarea,.privacy-note,.options,.cta,.warn,.err,.actions,.mini,.detected,.modal,.toast,#view-rights,#view-requests,.checks input{display:none!important}
   .block{border:0;background:#fff;padding:0 0 12px}
   .letter,.summary,.meta{background:#fff;border:1px solid #999;color:#000}
   .block h3 .n{display:none}
