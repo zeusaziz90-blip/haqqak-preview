@@ -13,5 +13,16 @@
     <p>هذا الرابط لا يفتح صفحة.</p>
     <p><a href="/haqqak-preview/">العودة إلى صفحة اختيار النسخة</a></p>
   </main>
+<script id="haqqak-fallback">
+(function(){
+ var m=location.pathname.match(/^\/haqqak-preview\/(labor|full|saved|platform)(?:\/(.*))?$/);
+ if(!m) return;
+ var target="/haqqak-preview/"+m[1]+"/";
+ var rest=m[2]||"";
+ var a=document.querySelector("main a");
+ if(a){a.href=target;}
+ if(!/\.[a-zA-Z0-9]+$/.test(rest)) location.replace(target);
+})();
+</script>
 </body>
 </html>
