@@ -1,0 +1,4 @@
+/* GB-38 polish: tap targets >= 44px, h1 styling */
+h1.ask-title { font: inherit; margin: 0; }
+button, .btn, .chip, .collapse-toggle { min-height: 44px; }
+a { display: inline-flex; align-items: center; min-height: 44px; }
