@@ -27,6 +27,8 @@
       understood: "الموضوع",
       right: "حقك في سطر", source: "المصدر",
       letterTitle: "الخطاب", letterAr: "العربية", letterEn: "English",
+      enNote: "This letter is in English. Write the details, names and places in English (or in Latin letters) so the letter reads correctly.",
+      enArabicWarn: "Some of what you typed is in Arabic and will appear in Arabic inside this English letter. Edit the details and write them in English.",
       copy: "نسخ", copied: "نُسخ الخطاب", copyFail: "تعذر النسخ. انسخ النص يدويًا.",
       print: "طباعة / PDF", save: "حفظ في طلباتي", saved: "تم الحفظ في طلباتي",
       share: "مشاركة",
@@ -63,6 +65,8 @@
       understood: "Topic",
       right: "Your right in one line", source: "Source",
       letterTitle: "Letter", letterAr: "العربية", letterEn: "English",
+      enNote: "This letter is in English. Write the details, names and places in English (or in Latin letters) so the letter reads correctly.",
+      enArabicWarn: "Some of what you typed is in Arabic and will appear in Arabic inside this English letter. Edit the details and write them in English.",
       copy: "Copy", copied: "Letter copied", copyFail: "Could not copy. Please copy the text manually.",
       print: "Print / PDF", save: "Save to My requests", saved: "Saved to My requests",
       share: "Share",
@@ -140,6 +144,7 @@
         if (!v) return "";
         return PREFIX[id][lang] + v + (SUFFIX[id] ? SUFFIX[id][lang] : "");
       }
+      if (id === "amountcomma") return String(state.answers.amountopt || "").trim() ? "," : "";
       if (v) return v;
       return "........................";
     });
@@ -249,7 +254,7 @@
     const body = D.B[x.body];
     const L = state.lang;
     let html = '<section class="stack">' + backBtn();
-    html += '<p class="confirm-line">' + u.understood + ": <strong>" + esc(L === "ar" ? x.ar : x.en) + "</strong></p>";
+    html += '<h1 class="confirm-line">' + u.understood + ": <strong>" + esc(L === "ar" ? x.ar : x.en) + "</strong></h1>";
     if (x.urgent === "freeze") html += '<div class="urgent" role="alert">' + esc(u.freeze) + "</div>";
     if (x.rightAr) {
       html += '<div class="rightbox"><strong>' + u.right + ":</strong> " + esc(L === "ar" ? x.rightAr : x.rightEn);
@@ -278,7 +283,8 @@
     const u = t();
     const ll = state.letterLang || state.lang;
     const text = compose(x, ll);
-    return '<section class="panel" id="letter"><div class="row-between"><h2>' + u.letterTitle + '</h2><div class="seg" role="group"><button type="button" class="segbtn' + (ll === "ar" ? " active" : "") + '" data-act="letterlang" data-ll="ar">' + u.letterAr + '</button><button type="button" class="segbtn' + (ll === "en" ? " active" : "") + '" data-act="letterlang" data-ll="en">' + u.letterEn + "</button></div></div>" +
+    return '<section class="panel" id="letter"><div class="row-between"><h1 class="h2">' + u.letterTitle + '</h1><div class="seg" role="group"><button type="button" class="segbtn' + (ll === "ar" ? " active" : "") + '" data-act="letterlang" data-ll="ar">' + u.letterAr + '</button><button type="button" class="segbtn' + (ll === "en" ? " active" : "") + '" data-act="letterlang" data-ll="en">' + u.letterEn + "</button></div></div>" +
+      (ll === "en" ? '<p class="notice en-note">' + esc(u.enNote) + (/[\u0600-\u06FF]/.test([state.text].concat(Object.values(state.answers || {}), Object.values(state.personal || {})).join(" ")) ? ' <strong class="en-warn">' + esc(u.enArabicWarn) + "</strong>" : "") + "</p>" : "") +
       '<article class="letter" dir="' + (ll === "ar" ? "rtl" : "ltr") + '" lang="' + ll + '">' + esc(text) + "</article>" +
       '<div class="btn-row"><button type="button" class="btn btn-primary" data-act="copy">' + u.copy + '</button><button type="button" class="btn" data-act="print">' + u.print + '</button><button type="button" class="btn" data-act="save">' + u.save + "</button>" +
       (navigator.share ? '<button type="button" class="btn" data-act="share">' + u.share + "</button>" : "") + "</div>" +

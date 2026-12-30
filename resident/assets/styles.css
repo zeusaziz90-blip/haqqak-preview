@@ -66,3 +66,18 @@ h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--green-dark); }
 
 #letter, .panel, .stack { scroll-margin-top: 7.5rem; }
 .rightbox a { overflow-wrap: anywhere; word-break: break-all; }
+
+/* GB-38 polish: tap targets >= 44px, contrast, heading styles */
+.wordmark { min-height: 44px; display: inline-flex; align-items: center; }
+.langbtn { min-height: 44px; }
+.navbtn { min-height: 44px; }
+.linkish { min-height: 44px; display: inline-flex; align-items: center; padding: .3rem .5rem; }
+.segbtn { min-height: 44px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .35rem; }
+.channel a, .rightbox a { display: inline-flex; align-items: center; min-height: 44px; }
+.aud-count { color: #6f5426; }
+h1.confirm-line { font-size: 1rem; font-weight: 400; color: var(--ink); line-height: 1.7; }
+h1.h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--green-dark); }
+.en-note { font-size: .92rem; }
+.en-warn { display: block; margin-top: .3rem; color: #8a3b00; }
+@media print { .en-note { display: none !important; } }
