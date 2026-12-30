@@ -1,0 +1,6 @@
+/* GB-38 polish: tap targets >= 44px */
+.wordmark, .btn, .chip, .linkish, .back, nav .btn { min-height: 44px; }
+.wordmark, .linkish, .footer a, footer a { display: inline-flex; align-items: center; }
+.linkish, .footer a, footer a { min-height: 44px; padding-inline: .35rem; }
+main a, .channel a { display: inline-flex; align-items: center; min-height: 44px; }
+summary { min-height: 44px; }
