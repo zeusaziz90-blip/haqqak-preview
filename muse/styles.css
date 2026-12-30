@@ -132,7 +132,7 @@ textarea::placeholder{color:#6f776f}
 .modal-box{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:20px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px}
 .modal-box h2{margin:0 0 10px}
 .modal-close{position:absolute;top:10px;inset-inline-end:12px;background:none;border:0;font-size:26px;color:var(--muted)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--gold-ink);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.toast{position:fixed;top:8px;bottom:auto;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);text-align:center;pointer-events:none;background:var(--gold);color:var(--gold-ink);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 
 @media (max-width:699px){.top{flex-direction:column;align-items:stretch}.brand{justify-content:center;text-align:center}.tabs{justify-content:center}.tab{flex:1;justify-content:center}.brand-title{align-items:center}}
 @media (min-width:700px){
@@ -152,3 +152,13 @@ textarea::placeholder{color:#6f776f}
   .block h3 .n{display:none}
   main{max-width:none;padding:0}
 }
+
+/* GB-38 polish: tap targets >= 44px, link contrast, checkbox labels */
+.tab,.pill,.seg-btn,.btn,.mini,.gtab{min-height:44px}
+.lang select{min-height:44px}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.modal-close{min-width:44px;min-height:44px}
+.meta a,.channel a,.guide a{display:inline-flex;align-items:center;min-height:44px}
+.meta a:link,.meta a:visited,.channel a:link,.channel a:visited,.guide a:link,.guide a:visited{color:var(--gold)}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.checks input{width:20px;height:20px;flex:none}

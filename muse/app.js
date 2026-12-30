@@ -47,7 +47,7 @@
   /* ---------- letter generation (Arabic) ---------- */
   const WHO_AR = { resident: "مقيماً في المملكة العربية السعودية", visitor: "زائراً للمملكة العربية السعودية", citizen: "مواطناً سعودياً" };
   function fmtDate(d = new Date()) {
-    try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d) + " — " + new Intl.DateTimeFormat("ar", { day: "numeric", month: "long", year: "numeric" }).format(d); }
+    try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d) + " الموافق " + new Intl.DateTimeFormat("ar", { day: "numeric", month: "long", year: "numeric" }).format(d); }
     catch { return d.toLocaleDateString("ar"); }
   }
   function cleanDesc(s) { return s.trim().replace(/\s+/g, " ").replace(/[.،,]+$/, ""); }
@@ -167,7 +167,7 @@
       '<div class="detected">' + esc(item.auto ? t("detected") : t("chosen")) + ' <b>' + esc(HK.routeNames[r.id].ar) + '</b>' + (state.lang !== "ar" ? ' · ' + esc(rname(r.id)) : "") + '</div>' + note +
       '<div class="block"><h3><span class="n">1</span>' + esc(t("letter")) + '<button class="mini" data-copy="letter">' + esc(t("copy")) + '</button></h3><div class="letter" id="out-letter">' + esc(item.letter) + '</div></div>' +
       '<div class="block"><h3><span class="n">2</span>' + esc(t("summary")) + '<button class="mini" data-copy="summary">' + esc(t("copy")) + '</button></h3><div class="summary" id="out-summary">' + esc(item.summary) + '</div></div>' +
-      '<div class="block"><h3><span class="n">3</span>' + esc(t("attach")) + '</h3><ul class="checks">' + r.attach.map(a => '<li><input type="checkbox"><span>' + esc(a) + '</span></li>').join("") + '</ul></div>' +
+      '<div class="block"><h3><span class="n">3</span>' + esc(t("attach")) + '</h3><ul class="checks">' + r.attach.map(a => '<li><label><input type="checkbox"><span>' + esc(a) + '</span></label></li>').join("") + '</ul></div>' +
       '<div class="block"><h3><span class="n">4</span>' + esc(t("deadline")) + '</h3><div class="meta"><div class="v" style="font-weight:400">' + esc(r.deadline) + '</div></div>' +
         '<h3 style="margin-top:14px"><span class="n">5</span>' + esc(t("channel")) + '</h3><div class="meta">' + channelHtml(r) + '</div>' +
         '<h3 style="margin-top:14px">' + esc(t("steps")) + '</h3><ol class="checks" style="padding-inline-start:20px;list-style:decimal">' + r.steps.map(s => '<li style="display:list-item">' + esc(s) + '</li>').join("") + '</ol></div>' +
